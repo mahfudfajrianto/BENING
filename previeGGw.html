@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+text-align:center;
+background:#fafafa;
+overflow-x:hidden;
+}
+
+.section{
+padding:60px 20px;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffffff,#f2f2f2);
+}
+
+h1{font-size:40px;margin:10px;}
+
+.card{
+max-width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+button{
+padding:12px 25px;
+border:none;
+background:#c9a227;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+}
+
+.countdown{
+font-size:22px;
+font-weight:bold;
+}
+
+.flower{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px)}
+100%{transform:translateY(100vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero" id="opening">
+
+<p id="guest"></p>
+
+<h1>Nama Pria & Nama Wanita</h1>
+
+<button onclick="openInvite()">Buka Undangan</button>
+
+</div>
+
+<div id="content" style="display:none">
+
+<div class="section">
+<div class="card">
+
+<h2>Assalamu'alaikum</h2>
+
+<p>Kami mengundang Anda untuk menghadiri pernikahan kami</p>
+
+<h1>Nama Pria</h1>
+<p>Putra dari Bapak ... & Ibu ...</p>
+
+<h2>&</h2>
+
+<h1>Nama Wanita</h1>
+<p>Putri dari Bapak ... & Ibu ...</p>
+
+</div>
+</div>
+
+<div class="section">
+<div class="card">
+
+<h2>Hari Bahagia</h2>
+
+<p>Sabtu, 10 Oktober 2026</p>
+
+<div class="countdown" id="countdown"></div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="card">
+
+<h2>Lokasi</h2>
+
+<p>Gedung Serbaguna</p>
+
+<a href="https://maps.google.com" target="_blank">
+<button>Buka Google Maps</button>
+</a>
+
+</div>
+</div>
+
+<div class="section">
+<div class="card">
+
+<h2>Galeri</h2>
+
+<div class="gallery">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<div class="card">
+
+<h2>Ucapan Tamu</h2>
+
+<input id="name" placeholder="Nama"><br><br>
+<textarea id="message" placeholder="Ucapan"></textarea><br><br>
+
+<button onclick="sendWish()">Kirim</button>
+
+<div id="wishes"></div>
+
+</div>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function openInvite(){
+document.getElementById("opening").style.display="none";
+document.getElementById("content").style.display="block";
+document.getElementById("music").play();
+startFlowers();
+}
+
+var weddingDate=new Date("Oct 10, 2026 09:00:00").getTime();
+
+setInterval(function(){
+
+var now=new Date().getTime();
+var d=weddingDate-now;
+
+var days=Math.floor(d/(1000*60*60*24));
+var hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((d%(1000*60*60))/(1000*60));
+var seconds=Math.floor((d%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+days+" Hari "+hours+" Jam "+minutes+" Menit "+seconds+" Detik";
+
+},1000);
+
+function sendWish(){
+
+var name=document.getElementById("name").value;
+var message=document.getElementById("message").value;
+
+var div=document.createElement("p");
+
+div.innerHTML="<b>"+name+"</b>: "+message;
+
+document.getElementById("wishes").appendChild(div);
+
+}
+
+function startFlowers(){
+
+for(let i=0;i<20;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"%";
+flower.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(flower);
+
+}
+
+}
+
+const params=new URLSearchParams(window.location.search);
+const guest=params.get("to");
+
+if(guest){
+document.getElementById("guest").innerHTML="Kepada Yth: "+guest;
+}
+
+</script>
+
+</body>
+</html>
