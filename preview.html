@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#f5f5f5,#ffffff);
+    text-align:center;
+    color:#333;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+h1{
+    font-size:40px;
+    margin:10px 0;
+    animation:fadeIn 2s ease;
+}
+
+h2{
+    font-weight:normal;
+    animation:fadeIn 3s ease;
+}
+
+.section{
+    margin:40px 0;
+    padding:20px;
+    border-radius:10px;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    animation:fadeUp 1.5s ease;
+}
+
+.countdown{
+    font-size:24px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    background:#c9a227;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#b08d1f;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<p>The Wedding Of</p>
+
+<h1>Nama Pria</h1>
+<h2>&</h2>
+<h1>Nama Wanita</h1>
+
+<div class="section">
+<p>
+Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa,  
+kami mengundang Bapak/Ibu/Saudara/i  
+untuk menghadiri pernikahan kami.
+</p>
+</div>
+
+<div class="section">
+<h3>Akad Nikah</h3>
+<p>Sabtu, 10 Oktober 2026</p>
+<p>Pukul 09.00 WIB</p>
+</div>
+
+<div class="section">
+<h3>Resepsi</h3>
+<p>Sabtu, 10 Oktober 2026</p>
+<p>Pukul 11.00 WIB</p>
+</div>
+
+<div class="section">
+<h3>Lokasi</h3>
+<p>Gedung Serbaguna<br>Jl. Contoh Alamat No.123</p>
+</div>
+
+<div class="section">
+<h3>Menuju Hari Bahagia</h3>
+<div class="countdown" id="countdown"></div>
+</div>
+
+<div class="section">
+<button onclick="playMusic()">Putar Musik</button>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+var weddingDate = new Date("Oct 10, 2026 09:00:00").getTime();
+
+var x = setInterval(function(){
+
+var now = new Date().getTime();
+var distance = weddingDate - now;
+
+var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days + " Hari " + hours + " Jam "
++ minutes + " Menit " + seconds + " Detik ";
+
+if(distance < 0){
+clearInterval(x);
+document.getElementById("countdown").innerHTML = "Acara Dimulai";
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
